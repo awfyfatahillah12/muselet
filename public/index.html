@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muselet — a tiny personal agent that lives on your Sprite</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="lights" aria-hidden="true"></div>
+
+<header class="awning">
+  <h1>🎄 Muselet ✉️</h1>
+  <p class="tagline">A tiny personal agent that lives on your Sprite — she remembers, plans, drafts, and never acts without your OK.</p>
+  <p class="sub">Built for Fly.io Hack-mas (Dec 26 – Jan 1): a personal agent on a Sprite, using a Sprites connector. Her journal archives to GitHub through the connector gateway, so your keys never touch the Sprite. She starts brand new and knows nobody — introduce yourself, then teach her what to remember.</p>
+  <p class="sub" id="demo-banner" hidden>🧪 <b>Demo data loaded</b> — everything below is fictional sample data, not a real person.</p>
+</header>
+
+<main>
+  <section class="card chat-card">
+    <h2>💬 Talk to Muselet</h2>
+    <div id="chat" class="chat"></div>
+
+    <div class="chips" id="chips"></div>
+
+    <form id="ask-form">
+      <input id="prompt" type="text" autocomplete="off"
+        placeholder="Example: Remember: my nephew turns five in January and loves dinosaurs">
+      <button type="button" id="mic" title="Voice input (English)">🎤</button>
+      <button type="submit" id="send">Ask</button>
+    </form>
+    <p class="hint" id="voice-hint"></p>
+    <p class="hint">Honest brain note: demo paths run on Muselet's deterministic local brain. With a model connector connected (<code>MODEL_GATEWAY_URL</code>), drafts get polished by the model — she never fakes an AI answer.</p>
+  </section>
+
+  <section class="card" id="draft-card" hidden>
+    <h2>✋ Approval gate — this draft has not been sent anywhere</h2>
+    <p id="draft-meta" class="meta"></p>
+    <textarea id="draft-text" rows="4"></textarea>
+    <div id="draft-warnings" class="warnings"></div>
+    <div class="row">
+      <button id="approve" class="primary">✅ Approve &amp; log to journal</button>
+      <button id="save-edit">💾 Save edit</button>
+      <button id="reject" class="danger">🗑️ Reject</button>
+    </div>
+    <p class="hint">Approving only logs to the journal. Muselet never sends anything herself — sending is your job, always.</p>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>🧠 What Muselet remembers</h2>
+      <ul id="memories" class="list"></ul>
+      <h3>👥 People &amp; rules</h3>
+      <ul id="people" class="list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>📌 Tasks</h2>
+      <ul id="tasks" class="list"></ul>
+      <h3>📓 Journal</h3>
+      <ul id="journal" class="list"></ul>
+      <div class="row">
+        <button id="export">📦 Archive journal to GitHub</button>
+        <button id="load-demo">🧪 Load demo data</button>
+        <button id="reset">↺ Start fresh</button>
+      </div>
+      <p class="hint" id="export-note"></p>
+    </section>
+
+    <section class="card">
+      <h2>🔌 Connectors &amp; tools</h2>
+      <ul id="connectors" class="list"></ul>
+      <h3>🛠️ What she can do</h3>
+      <ul id="tools" class="list"></ul>
+      <p class="hint" id="github-status">GitHub: checking…</p>
+      <p class="hint">Credentials live in Fly's gateway, not on the Sprite. Without a gateway URL, everything runs on local fallback — and says so.</p>
+    </section>
+  </div>
+</main>
+
+<footer>Muselet · Fly.io Hack-mas 2026 · fictional demo data</footer>
+<script src="/app.js"></script>
+</body>
+</html>
